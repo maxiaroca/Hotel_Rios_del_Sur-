@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Bienvenido - Hotel Ríos del Sur{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-dark mb-3"><i class="bi bi-building-fill text-primary"></i> Hotel Ríos del Sur</h1>
+        <p class="col-md-8 fs-4 mx-auto text-secondary mb-4">Disfrute de una estadía inolvidable con el máximo confort, habitaciones de alta gama y un sistema de reservas rápido y seguro.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a class="btn btn-primary btn-lg px-4 shadow-sm" href="{% url 'disponibilidad' %}" role="button"><i class="bi bi-calendar-check"></i> Ver Disponibilidad</a>
+            <a class="btn btn-outline-dark btn-lg px-4 shadow-sm" href="{% url 'login' %}" role="button"><i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión</a>
+        </div>
+    </div>
+</div>
+
+<div class="row text-center g-4 py-3">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <i class="bi bi-shield-check text-primary display-4 mb-3"></i>
+                <h3 class="h5 fw-bold">Reservas Seguras</h3>
+                <p class="text-muted small">Gestione sus fechas con confirmación rapidas y control total de disponibilidad en tiempo real.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <i class="bi bi-stars text-primary display-4 mb-3"></i>
+                <h3 class="h5 fw-bold">Habitaciones Confortables</h3>
+                <p class="text-muted small">Diferentes categorías adaptadas a sus requerimientos con altos estándares de limpieza y mantenimiento.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <i class="bi bi-headset text-primary display-4 mb-3"></i>
+                <h3 class="h5 fw-bold">Atención Profesional</h3>
+                <p class="text-muted small">Personal capacitado listo para asistirle en su proceso de check-in, estadía y check-out.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

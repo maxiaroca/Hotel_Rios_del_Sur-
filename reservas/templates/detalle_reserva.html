@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Reserva #{{ reserva.id }} - Hotel Ríos del Sur{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 fw-bold"><i class="bi bi-info-circle text-primary"></i> Reserva #{{ reserva.id }}</h4>
+                <span class="badge bg-secondary fs-6">{{ reserva.get_estado_display }}</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Huésped</p>
+                        <h6 class="fw-bold">{{ reserva.huesped.nombre_completo }}</h6>
+                        <p class="small text-secondary mb-0">RUT: {{ reserva.huesped.rut }} | Tel: {{ reserva.huesped.telefono|default:"N/A" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Habitación</p>
+                        <h6 class="fw-bold">Habitación {{ reserva.habitacion.numero }} (Piso {{ reserva.habitacion.piso }})</h6>
+                        <p class="small text-secondary mb-0">{{ reserva.habitacion.tipo.nombre }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Fechas de Estadía</p>
+                        <h6 class="fw-bold">{{ reserva.fecha_ingreso }} al {{ reserva.fecha_salida }}</h6>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Monto Total</p>
+                        <h5 class="fw-bold text-success">${{ reserva.monto_total|floatformat:0 }}</h5>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center border-top pt-3">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Volver al Dashboard</a>
+                    
+                    <div class="d-flex gap-2">
+                        {% if user.rol != 'CLIENTE' %}
+                            {% if reserva.estado == 'PENDIENTE' %}
+                                <form action="{% url 'cambiar_estado_reserva' reserva.id 'confirmar' %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success btn-sm shadow-sm"><i class="bi bi-check2-all"></i> Confirmar Reserva</button>
+                                </form>
+                            {% endif %}
+                            {% if reserva.estado == 'CONFIRMADA' %}
+                                <form action="{% url 'cambiar_estado_reserva' reserva.id 'checkin' %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-primary btn-sm shadow-sm"><i class="bi bi-box-arrow-in-right"></i> Realizar Check-In</button>
+                                </form>
+                            {% endif %}
+                            {% if reserva.estado == 'EN_ESTADIA' %}
+                                <form action="{% url 'cambiar_estado_reserva' reserva.id 'checkout' %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-warning btn-sm shadow-sm"><i class="bi bi-box-arrow-left"></i> Realizar Check-Out</button>
+                                </form>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if reserva.estado == 'PENDIENTE' or reserva.estado == 'CONFIRMADA' %}
+                            <form action="{% url 'cancelar_reserva' reserva.id %}" method="post" class="d-inline" onsubmit="return confirm('¿Está seguro de cancelar esta reserva?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm shadow-sm"><i class="bi bi-x-circle"></i> Cancelar Reserva</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
