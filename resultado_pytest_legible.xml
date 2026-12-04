@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<testsuites name="pytest tests">
+    <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="13" time="12.385" timestamp="2026-12-04T18:48:41.382946-03:00" hostname="LAPTOP-C4BJEK9J">
+        <testcase classname="test_prototipo" name="test_p02_contrasena_guardada_como_hash" time="1.395"/>
+        <testcase classname="test_prototipo" name="test_p03_cliente_no_abre_gestion_huespedes" time="1.142"/>
+        <testcase classname="test_prototipo" name="test_p04_cliente_no_consulta_reserva_ajena" time="1.062"/>
+        <testcase classname="test_prototipo" name="test_p05_reserva_duplicada_rechazada" time="1.067"/>
+        <testcase classname="test_prototipo" name="test_p06_capacidad_excedida_rechazada" time="1.065"/>
+        <testcase classname="test_prototipo" name="test_p07_cancelacion_solo_por_post" time="1.103"/>
+        <testcase classname="test_prototipo" name="test_p08_cancelacion_libera_noches" time="1.059"/>
+        <testcase classname="test_prototipo" name="test_p09_cliente_no_cancela_reserva_ajena" time="1.051"/>
+        <testcase classname="test_prototipo" name="test_p10_checkin_y_checkout_actualizan_estados" time="1.065"/>
+        <testcase classname="test_prototipo" name="test_p11_registro_rechaza_contrasena_comun" time="0.003"/>
+        <testcase classname="test_prototipo" name="test_p12_disponibilidad_descarta_reserva_aunque_falten_noches" time="1.116"/>
+        <testcase classname="test_prototipo" name="test_p13_checkin_anticipado_rechazado" time="1.061"/>
+        <testcase classname="test_prototipo" name="test_p01_fecha_pasada_rechazada" time="0.059"/>
+    </testsuite>
+</testsuites>
